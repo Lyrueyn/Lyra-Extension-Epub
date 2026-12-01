@@ -18,7 +18,7 @@
       --lyra-line: 1.95;
       --lyra-width: 860px;
       --lyra-height: 600px;
-      --lyra-book-font: "Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
+      --lyra-book-font: "Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","宋体",serif;
     }
     * { box-sizing: border-box; }
     html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:var(--lyra-bg); color:var(--lyra-fg); }
