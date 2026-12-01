@@ -306,6 +306,7 @@
         const cssItems = Array.from(this.byPath.values()).filter((item) =>
           /text\/css/i.test(item.mediaType || "") || /\.css$/i.test(item.path || ""));
         const faceParts = [];
+        const ruleParts = [];
         let bodyFamily = "";
         const rewriteCssUrls = async (css, cssPath) => {
           const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi;
@@ -333,18 +334,23 @@
             if (!/font-family\s*:/i.test(fm[0]) || !/src\s*:/i.test(fm[0])) continue;
             faceParts.push(await rewriteCssUrls(fm[0], item.path));
           }
-          if (!bodyFamily) {
-            const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
-            let rm;
-            while ((rm = ruleRe.exec(text))) {
-              const selector = rm[1].trim();
-              if (!/(?:^|,)\s*(?:html|body|:root)\s*(?:,|$)/i.test(selector)) continue;
+          const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
+          let rm;
+          while ((rm = ruleRe.exec(text))) {
+            const selector = rm[1].trim();
+            if (!selector || /^@/.test(selector) || /@font-face/i.test(selector)) continue;
+            const propRe = /(?:^|;)\s*(font-family|font-weight|font-style|font-variant|font-feature-settings|font-variation-settings)\s*:[^;}]+/gi;
+            const decls = [];
+            let dm;
+            while ((dm = propRe.exec(rm[2]))) decls.push(dm[0].replace(/^\s*;?\s*/, ""));
+            if (decls.length) ruleParts.push(selector + "{" + decls.join(";") + "}");
+            if (!bodyFamily && /(?:^|,)\s*(?:html|body|:root)\s*(?:,|$)/i.test(selector)) {
               const decl = /font-family\s*:\s*([^;}]+)/i.exec(rm[2]);
-              if (decl) { bodyFamily = decl[1].replace(/!important/i, "").trim(); break; }
+              if (decl) bodyFamily = decl[1].replace(/!important/i, "").trim();
             }
           }
         }
-        this.bookFontCss = faceParts.join("\n");
+        this.bookFontCss = faceParts.concat(ruleParts).join("\n");
         this.bookFontFamily = bodyFamily;
       } catch { this.bookFontCss = ""; this.bookFontFamily = ""; }
     }
