@@ -276,7 +276,8 @@
       if (paginator.doc) {
         paginator.applyStyle({
           bg: p.bg, fg: p.fg, fontSize: p.fontSize, lineHeight: p.lineHeight,
-          fontFamily: state.book && state.book.fontFamily,
+          fontFamily: state.book && (state.book.fontFamily || state.book.bookFontFamily),
+          fontCss: state.book && state.book.bookFontCss,
           contentWidth: p.contentWidth, pageHeight: paginator.pageH,
         });
         if (opts.relayout !== false && state.ready) paginator.requestLayout({ anchor: pendingAnchor });
@@ -1364,7 +1365,8 @@
         style: {
           bg: state.prefs.bg, fg: state.prefs.fg, fontSize: state.prefs.fontSize,
           lineHeight: state.prefs.lineHeight, contentWidth: state.prefs.contentWidth,
-          fontFamily: state.book && state.book.fontFamily,
+          fontFamily: state.book && (state.book.fontFamily || state.book.bookFontFamily),
+          fontCss: state.book && state.book.bookFontCss,
         },
         selectable: state.prefs.selectable,
         reduceMotion: state.prefs.reduceMotion,

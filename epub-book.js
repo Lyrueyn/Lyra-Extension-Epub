@@ -235,6 +235,8 @@
       this.author = "";
       this.language = "";
       this.fontFamily = "";
+      this.bookFontFamily = "";
+      this.bookFontCss = "";
       this.opfPath = "";
       this.opfDir = "";
       this.manifest = new Map();     // id -> { id, path, mediaType, properties }
@@ -289,6 +291,7 @@
 
       this._parseMetadata(opf);
       this._parseManifest(opf);
+      await this._parseBookFonts();
       await this._validateEncryption();
       this._parseSpine(opf);
       if (!this.spine.length) throw new BookError("这本 EPUB 没有可读的正文顺序（spine 为空）", "EMPTY_SPINE");
@@ -296,6 +299,54 @@
       this._buildFallbackTocIfNeeded();
       this._computeFlatToc();
       await this._computeBookId();
+    }
+
+    async _parseBookFonts() {
+      try {
+        const cssItems = Array.from(this.byPath.values()).filter((item) =>
+          /text\/css/i.test(item.mediaType || "") || /\.css$/i.test(item.path || ""));
+        const faceParts = [];
+        let bodyFamily = "";
+        const rewriteCssUrls = async (css, cssPath) => {
+          const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi;
+          const parts = [];
+          let last = 0, m;
+          while ((m = re.exec(css))) {
+            const raw = m[2].trim();
+            if (/^(?:[a-z]+:|\/\/|data:|#)/i.test(raw)) continue;
+            const path = normalizeSegments(raw, dirOf(cssPath));
+            if (!path || !this._lookupEntry(path)) continue;
+            const url = await this._resourceBaseUrl(path, 0);
+            if (!url) continue;
+            parts.push(css.slice(last, m.index), 'url("' + url + '")');
+            last = m.index + m[0].length;
+          }
+          parts.push(css.slice(last));
+          return parts.join("");
+        };
+        for (const item of cssItems) {
+          const text = await this.readText(item.path, true);
+          if (!text) continue;
+          const faceRe = /@font-face\s*\{[^}]*\}/gi;
+          let fm;
+          while ((fm = faceRe.exec(text))) {
+            if (!/font-family\s*:/i.test(fm[0]) || !/src\s*:/i.test(fm[0])) continue;
+            faceParts.push(await rewriteCssUrls(fm[0], item.path));
+          }
+          if (!bodyFamily) {
+            const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
+            let rm;
+            while ((rm = ruleRe.exec(text))) {
+              const selector = rm[1].trim();
+              if (!/(?:^|,)\s*(?:html|body|:root)\s*(?:,|$)/i.test(selector)) continue;
+              const decl = /font-family\s*:\s*([^;}]+)/i.exec(rm[2]);
+              if (decl) { bodyFamily = decl[1].replace(/!important/i, "").trim(); break; }
+            }
+          }
+        }
+        this.bookFontCss = faceParts.join("\n");
+        this.bookFontFamily = bodyFamily;
+      } catch { this.bookFontCss = ""; this.bookFontFamily = ""; }
     }
 
     async _validateEncryption() {

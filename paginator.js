@@ -179,6 +179,11 @@
         if (style.contentWidth) root.style.setProperty("--lyra-width", style.contentWidth + "px");
         if (style.pageHeight) root.style.setProperty("--lyra-height", style.pageHeight + "px");
         if (style.fontFamily) root.style.setProperty("--lyra-book-font", style.fontFamily);
+        if (style.fontCss !== undefined) {
+          let st = this.doc.getElementById("lyra-book-fonts");
+          if (!st) { st = this.doc.createElement("style"); st.id = "lyra-book-fonts"; (this.doc.head || this.doc.documentElement).appendChild(st); }
+          st.textContent = String(style.fontCss || "").replace(/<\/style/gi, "<\\/style");
+        }
       } catch { }
     }
 
