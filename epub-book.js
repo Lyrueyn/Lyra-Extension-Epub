@@ -1,4 +1,4 @@
-﻿/* EPUB 书籍模型：ZIP / 容器 / OPF / spine / 目录 / 引用解析 / 资源与正文隔离准备。
+/* EPUB 书籍模型：ZIP / 容器 / OPF / spine / 目录 / 引用解析 / 资源与正文隔离准备。
  * 不依赖阅读器 DOM，可在普通浏览器和 WebView2 中直接使用。
  * 依赖全局 JSZip（../lib/jszip.min.js）。
  */
@@ -234,6 +234,7 @@
       this.title = "";
       this.author = "";
       this.language = "";
+      this.fontFamily = "";
       this.opfPath = "";
       this.opfDir = "";
       this.manifest = new Map();     // id -> { id, path, mediaType, properties }
@@ -349,6 +350,8 @@
       for (const el of allLocal(metadata, "title")) { const t = textOf(el); if (t) { this.title = t; break; } }
       for (const el of allLocal(metadata, "creator")) { const t = textOf(el); if (t) { this.author = t; break; } }
       for (const el of allLocal(metadata, "language")) { const t = textOf(el); if (t) { this.language = t; break; } }
+      const fontMeta = allLocal(metadata, "meta").find((m) => (m.getAttribute("name") || "") === "lyra-font-family" || (m.getAttribute("property") || "") === "lyra-font-family");
+      if (fontMeta) this.fontFamily = fontMeta.getAttribute("content") || fontMeta.textContent || "";
       const layout = allLocal(metadata, "meta").find((m) => (m.getAttribute("property") || m.getAttribute("name")) === "rendition:layout");
       if (layout && /pre-paginated/i.test(layout.getAttribute("content") || layout.textContent || "")) {
         throw new BookError("这本 EPUB 是固定版式（pre-paginated），本轮只支持可重排文字版", "FIXED_LAYOUT");

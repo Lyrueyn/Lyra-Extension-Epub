@@ -1,4 +1,4 @@
-﻿/* 分页器：章节正文放进禁脚本 iframe，按实际内容盒尺寸做横向分页。
+/* 分页器：章节正文放进禁脚本 iframe，按实际内容盒尺寸做横向分页。
  * 负责文字位置捕获/恢复、尺寸重排、时间驱动且一定能停下来的翻页动画。
  */
 (function (global) {
@@ -18,12 +18,14 @@
       --lyra-line: 1.95;
       --lyra-width: 860px;
       --lyra-height: 600px;
+      --lyra-book-font: "Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:var(--lyra-bg); color:var(--lyra-fg); }
     body { font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif; }
     #lyra-content {
       width:100%; height:100%; column-fill:auto; column-gap:${GAP}px;
+      font-family:var(--lyra-book-font);
       font-size:var(--lyra-font); line-height:var(--lyra-line); color:var(--lyra-fg);
       overflow-wrap:break-word; word-break:normal; hyphens:auto;
     }
@@ -176,6 +178,7 @@
         if (style.lineHeight) root.style.setProperty("--lyra-line", String(style.lineHeight));
         if (style.contentWidth) root.style.setProperty("--lyra-width", style.contentWidth + "px");
         if (style.pageHeight) root.style.setProperty("--lyra-height", style.pageHeight + "px");
+        if (style.fontFamily) root.style.setProperty("--lyra-book-font", style.fontFamily);
       } catch { }
     }
 
