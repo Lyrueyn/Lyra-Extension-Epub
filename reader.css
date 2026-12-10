@@ -276,3 +276,22 @@ html,body{
 .spinner{border-color:rgba(124,214,255,.15);border-top-color:#7cd6ff}
 @keyframes reader-pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+/* 窄窗口时工具栏自动换行，避免按钮被横向裁掉 */
+#toolbar{flex-wrap:wrap;height:auto;min-height:56px;overflow:visible}
+#bookTitle{flex:1 1 140px}
+#toolbar button{flex:0 0 auto}
+
+/* 工具栏图标细节 */
+#toolbar button{display:inline-flex;align-items:center;gap:5px}
+#sidebarBtn::before{content:"☰";font-size:16px}
+#openBtn::before{content:"⊕";font-size:13px}
+#editEpubBtn::before{content:"✎";font-size:12px}
+#findBtn::before{content:"⌕";font-size:14px}
+#addBookmarkBtn::before{content:"◇";font-size:13px}
+#chapterPrev::before{content:"«";font-size:14px}
+#pagePrev::before{content:"‹";font-size:15px}
+#pageNext::before{content:"›";font-size:15px}
+#chapterNext::before{content:"»";font-size:14px}
+#settingsBtn::before{content:"⚙";font-size:14px}
+#emptyOpenBtn::before{content:"＋";margin-right:4px}
