@@ -131,3 +131,148 @@ button.icon { width: 32px; padding: 6px 0; text-align: center; font-size: 15px; 
 
 /* 外部整书编辑器自带“返回阅读”按钮，隐藏阅读器的重复头栏，避免双返回按钮 */
 .epub-editor-overlay .epub-editor-head{display:none !important}
+
+/* ============================================================
+   2026 Reader Refresh — Aurora Glass
+   ============================================================ */
+:root{
+  --bg:#060b12;
+  --panel:#0b1520;
+  --panel-2:#101d2a;
+  --line:rgba(120,180,230,.11);
+  --text:#e8f1fb;
+  --sub:#87a0b8;
+  --pink:#7cd6ff;
+  --blue:#7cd6ff;
+  --reader-bg:#0a121b;
+  --aurora:linear-gradient(135deg,#7cd6ff 0%,#5b8cff 54%,#9a7bff 100%);
+}
+html,body{
+  background:
+    radial-gradient(820px 460px at 10% -10%,rgba(91,140,255,.13),transparent 65%),
+    radial-gradient(700px 420px at 95% 0%,rgba(124,214,255,.08),transparent 62%),
+    linear-gradient(180deg,#08101a,#060b12 52%,#050910);
+  color:var(--text);
+}
+#toolbar{
+  min-height:56px;
+  padding:8px 12px;
+  gap:7px;
+  background:linear-gradient(180deg,rgba(15,26,39,.94),rgba(8,14,22,.88));
+  border-bottom:1px solid rgba(124,214,255,.10);
+  backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+  position:relative;
+  z-index:3;
+}
+#toolbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(124,214,255,.36),transparent);pointer-events:none}
+#bookTitle{
+  color:#dfeefb;
+  font-size:14px;
+  font-weight:650;
+  letter-spacing:.01em;
+}
+#bookTitle::before{content:"◇";color:#7cd6ff;font-size:12px;margin-right:8px;opacity:.9}
+#toolbar button{
+  background:rgba(255,255,255,.035);
+  border-color:rgba(140,190,235,.13);
+  border-radius:9px;
+  color:#c9dcec;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s,transform .08s;
+}
+#toolbar button:hover{
+  background:rgba(124,214,255,.10);
+  border-color:rgba(124,214,255,.36);
+  color:#eaf8ff;
+  box-shadow:0 0 0 3px rgba(91,140,255,.07);
+}
+#toolbar button:active{transform:translateY(1px)}
+#toolbar button.primary{
+  background:var(--aurora);
+  border-color:rgba(255,255,255,.18);
+  color:#04131f;
+  font-weight:700;
+  box-shadow:0 5px 18px rgba(91,140,255,.28),inset 0 1px 0 rgba(255,255,255,.32);
+}
+#toolbar button.primary:hover{filter:brightness(1.06);color:#04131f}
+#toolbar button.icon{color:#b6d0e2;font-size:16px}
+#pageInput,#pageBox{background:rgba(3,8,14,.52);border-color:rgba(140,190,235,.12);color:#cfe5f4;border-radius:7px}
+#sidebar{
+  background:linear-gradient(180deg,rgba(12,22,34,.82),rgba(6,12,19,.72));
+  border-right:1px solid rgba(124,214,255,.08);
+  backdrop-filter:blur(12px);
+}
+.side-tabs{border-bottom:1px solid rgba(124,214,255,.08)}
+.side-tabs button{
+  border-radius:8px;
+  color:#7f9bb4;
+  padding:7px;
+}
+.side-tabs button.active{
+  background:rgba(124,214,255,.11);
+  color:#e8f8ff;
+  box-shadow:0 0 0 1px rgba(124,214,255,.16) inset;
+}
+.side-scroll::-webkit-scrollbar-thumb{background:rgba(140,190,235,.18);border-radius:6px}
+.toc-item{
+  border-radius:8px;
+  color:#b6cada;
+  padding:7px 9px;
+  transition:background .14s,color .14s;
+}
+.toc-item:hover{background:rgba(124,214,255,.06);color:#e6f7ff}
+.toc-item.active{
+  background:linear-gradient(90deg,rgba(91,140,255,.18),rgba(124,214,255,.05));
+  color:#effaff;
+  box-shadow:inset 2px 0 0 #7cd6ff;
+}
+.side-empty{color:#708a9f}
+#main{
+  background:
+    radial-gradient(800px 480px at 50% 0%,rgba(91,140,255,.07),transparent 65%),
+    #060b12;
+  padding:18px;
+}
+#empty .icon{filter:drop-shadow(0 8px 18px rgba(91,140,255,.25))}
+#empty h2{color:#eaf7ff;letter-spacing:.02em}
+#empty p{color:#87a0b8}
+#pageFrame{
+  background:linear-gradient(180deg,#0d1721,#0a121b);
+  border:1px solid rgba(124,214,255,.14);
+  border-radius:16px;
+  box-shadow:0 26px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02) inset,0 0 50px rgba(91,140,255,.05);
+  overflow:hidden;
+}
+#chapterFrame{background:transparent}
+#statusbar{
+  height:28px;
+  background:linear-gradient(180deg,rgba(12,22,34,.92),rgba(7,13,21,.96));
+  border-top:1px solid rgba(124,214,255,.08);
+  color:#7893a9;
+}
+#saveStateText{color:#8dccf0}
+#searchPanel,#settingsPanel{
+  background:linear-gradient(180deg,rgba(16,28,42,.98),rgba(9,16,25,.98));
+  border:1px solid rgba(124,214,255,.16);
+  border-radius:14px;
+  box-shadow:0 24px 70px rgba(0,0,0,.5);
+  animation:reader-pop .16s ease-out;
+}
+.panel-head{border-bottom:1px solid rgba(124,214,255,.10)}
+.panel-head h3{color:#e3f4ff;letter-spacing:.02em}
+#searchInput{
+  background:rgba(3,8,14,.58);
+  border-color:rgba(140,190,235,.13);
+  border-radius:8px;
+}
+#searchInput:focus{border-color:rgba(124,214,255,.5);box-shadow:0 0 0 3px rgba(91,140,255,.10);outline:none}
+.search-result{border-bottom:1px solid rgba(124,214,255,.07);border-radius:7px}
+.search-result:hover{background:rgba(124,214,255,.06)}
+.search-result .sr-title{color:#8ddcff}
+.settings-group{border-top:1px solid rgba(124,214,255,.08)}
+.swatches button{border-radius:7px}
+.swatches button.active{border-color:rgba(124,214,255,.55);box-shadow:0 0 0 3px rgba(91,140,255,.10)}
+#loadingOverlay,#errorBox{background:rgba(4,9,15,.95);backdrop-filter:blur(8px)}
+.spinner{border-color:rgba(124,214,255,.15);border-top-color:#7cd6ff}
+@keyframes reader-pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
